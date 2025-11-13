@@ -275,13 +275,25 @@
                 type: 'POST',
                 data: formData,
                 success: function(response) {
-                    const successMsg = document.createElement('div');
-                    successMsg.innerHTML = `<strong>System:</strong> Case filed successfully! Your Case ID is <strong>#${response.caseId}</strong>. You can now track your case.`;
-                    chat.appendChild(successMsg);
-                    chat.scrollTop = chat.scrollHeight;
-                    // You might want to clear the conversation log after successful filing if starting a new case
-                    fullConversationLog = ""; 
-                },
+    const successMsg = document.createElement('div');
+    const caseId = response.caseId; // Get the new Case ID
+    
+    // Create the redirect link dynamically
+    const uploadLink = `/upload-documents/${caseId}`; 
+    
+    successMsg.innerHTML = `
+        <strong>System:</strong> Case filed successfully! Your Case ID is 
+        <strong>#${caseId}</strong>. You can now track your case.
+        <br>
+        <a href="${uploadLink}" class="btn btn-sm btn-primary mt-2">
+            Proceed to Document Upload
+        </a>
+    `;
+    
+    chat.appendChild(successMsg);
+    chat.scrollTop = chat.scrollHeight;
+    fullConversationLog = ""; 
+},
                 error: function(xhr) {
                     const errorMsg = document.createElement('div');
                     const response = xhr.responseJSON || {};
